@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ورشة عمل حول الابتكار والملكية الفكرية</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            line-height: 1.8;
+            color: #333;
+            background: #f8f9fa;
+            direction: rtl;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo img {
+            height: 60px;
+            width: auto;
+            max-width: 300px;
+        }
+
+        .logo-text {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1976d2 0%, #42a5f5 100%);
+            color: white;
+            padding: 120px 0 60px;
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-content .subtitle {
+            font-size: 1.4rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 800px;
+            height: 300px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            margin: 2rem auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            max-height: 100%;
+            border-radius: 10px;
+        }
+
+        /* Main Content */
+        .main-content {
+            background: white;
+            padding: 60px 0;
+        }
+
+        .section {
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: #1976d2;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 3px;
+            background: #42a5f5;
+            margin: 1rem auto;
+        }
+
+        .content-text {
+            font-size: 1.1rem;
+            line-height: 2;
+            color: #444;
+            text-align: justify;
+            margin-bottom: 2rem;
+        }
+
+        /* Info Cards */
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .info-card {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            border-left: 5px solid #1976d2;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .info-card .icon {
+            font-size: 3rem;
+            color: #1976d2;
+            margin-bottom: 1rem;
+        }
+
+        .info-card h3 {
+            font-size: 1.3rem;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+
+        .info-card p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        /* Objectives Grid */
+        .objectives-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .objective-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-right: 4px solid #42a5f5;
+        }
+
+        .objective-item h4 {
+            color: #1976d2;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .objective-item p {
+            text-align: justify;
+            line-height: 1.8;
+        }
+
+        /* Schedule Table */
+        .schedule-section {
+            background: #f8f9fa;
+            padding: 60px 0;
+        }
+
+        .schedule-table {
+            width: 100%;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .schedule-table th {
+            background: linear-gradient(135deg, #1976d2 0%, #42a5f5 100%);
+            color: white;
+            padding: 1.5rem;
+            text-align: right;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .schedule-table td {
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+            vertical-align: top;
+        }
+
+        .schedule-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .time-slot {
+            font-weight: bold;
+            color: #1976d2;
+            font-size: 1.1rem;
+            white-space: nowrap;
+        }
+
+        .activity {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .speaker {
+            color: #666;
+            font-style: italic;
+        }
+
+        .activity-details {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 0.5rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #1976d2 0%, #42a5f5 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #1976d2;
+            padding: 15px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-top: 2rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255,255,255,0.3);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: white;
+            padding: 60px 0;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .contact-card {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            border-top: 4px solid #1976d2;
+        }
+
+        .contact-card h3 {
+            color: #1976d2;
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        .partners-section {
+            background: #f8f9fa;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .partners-section h3 {
+            color: #1976d2;
+            margin-bottom: 2rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .info-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .schedule-table th,
+            .schedule-table td {
+                padding: 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .objectives-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav container">
+            <div class="logo">
+                <img src="assets/images/ochs-logo.png" alt="شعار كلية عمان للعلوم الصحية" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjgwIiB2aWV3Qm94PSIwIDAgMzAwIDgwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjgwIiBmaWxsPSIjMjkzOTY4Ii8+CjxyZWN0IHg9IjI1MCIgeT0iMTUiIHdpZHRoPSI0MCIgaGVpZ2h0PSI1MCIgcng9IjIwIiBmaWxsPSJ3aGl0ZSIvPgo8cmVjdCB4PSIyNTAiIHk9IjM1IiB3aWR0aD0iNDAiIGhlaWdodD0iMzAiIGZpbGw9IiMwMGJjZjIiLz4KPHR4dCB4PSIyMCIgeT0iMzAiIGZpbGw9IndoaXRlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSJib2xkIj7Zg9mE2YrYqSDYutmF2KfZhiDZhNmE2LnZhNmI2YUg2KfZhNi12K3ZitipPC90ZXh0Pgo8dGV4dCB4PSIyMCIgeT0iNTIiIGZpbGw9IndoaXRlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSJib2xkIj5PbWFuIENvbGxlZ2Ugb2YgSGVhbHRoIFNjaWVuY2VzPC90ZXh0Pgo8L3N2Zz4K';">
+                <div class="logo-text">ورشة عمل حول الابتكار والملكية الفكرية</div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#about">حول الورشة</a></li>
+                <li><a href="#objectives">الأهداف</a></li>
+                <li><a href="#schedule">البرنامج</a></li>
+                <li><a href="#contact">التواصل</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>ورشة عمل حول الابتكار والملكية الفكرية</h1>
+                <p class="subtitle">تسريع الابتكار في مجال الرعاية الصحية من خلال حل المشكلات بشكل منهجي</p>
+                <div class="hero-image">
+                    <div style="width: 100%; height: 100%; background: rgba(255,255,255,0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+                        صورة الورشة
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- About Section -->
+            <section id="about" class="section">
+                <h2 class="section-title">حول الورشة</h2>
+                <div class="content-text fade-in">
+                    <p>تُولي سلطنة عمان اهتمامًا متزايدًا بالابتكار والملكية الفكرية، مع إدراكها للدور المحوري لهذين المجالين في تحفيز النمو الاقتصادي وتعزيز الإبداع وتقوية القدرة التنافسية.</p>
+                    
+                    <p>في ضوء التطورات التكنولوجية المتسارعة وتبادل المعرفة العالمي، أصبحت الحاجة إلى المناهج المنظمة والتعاونية والمؤسسية أكثر أهمية من أي وقت مضى.</p>
+                    
+                    <p>يجمع هذا البرنامج المكثف لمدة يومين بين أصحاب المصلحة المتنوعين في مجال الرعاية الصحية بما في ذلك الأطباء والإداريين وخبراء التكنولوجيا لمعالجة التحديات الحرجة داخل قطاعي الرعاية الصحية والأكاديمي بشكل تعاوني.</p>
+                    
+                    <p>تستخدم الورشة منهجيات قائمة على الأدلة، تجمع بين الأطر النظرية والتطبيق العملي من خلال الجلسات التفاعلية وورش التفكير التصميمي وتطوير النماذج الأولية.</p>
+                </div>
+
+                <!-- Workshop Info Cards -->
+                <div class="info-cards">
+                    <div class="info-card">
+                        <div class="icon">📅</div>
+                        <h3>التاريخ</h3>
+                        <p>19 - 20 أكتوبر 2025</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="icon">🕐</div>
+                        <h3>التوقيت</h3>
+                        <p>08:00 - 16:00</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="icon">📍</div>
+                        <h3>المكان</h3>
+                        <p>جامع السلطان قابوس الأكبر<br>قاعة المحاضرات</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="icon">🏥</div>
+                        <h3>المنظم</h3>
+                        <p>كلية عمان للعلوم الصحية<br>لجنة الابتكار والملكية الفكرية</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Objectives Section -->
+            <section id="objectives" class="section">
+                <h2 class="section-title">أهداف الورشة</h2>
+                <div class="objectives-grid">
+                    <div class="objective-item fade-in">
+                        <h4>🏥 تعزيز الثقافة الابتكارية في مجال الرعاية الصحية</h4>
+                        <p>بناء فهم شامل لمبادئ الابتكار في بيئات الرعاية الصحية</p>
+                    </div>
+                    <div class="objective-item fade-in">
+                        <h4>🔍 تحديد وتحليل المشكلات بشكل منهجي</h4>
+                        <p>تطوير مهارات تحديد وتحليل التحديات في مجال الرعاية الصحية بشكل منهجي</p>
+                    </div>
+                    <div class="objective-item fade-in">
+                        <h4>💻 كفاءة التحول الرقمي</h4>
+                        <p>إتقان الأدوات والتقنيات الرقمية للابتكار في مجال الرعاية الصحية</p>
+                    </div>
+                    <div class="objective-item fade-in">
+                        <h4>🎨 تطبيق منهجية التفكير التصميمي</h4>
+                        <p>تطبيق مبادئ التفكير التصميمي لإنشاء حلول مبتكرة للرعاية الصحية</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Schedule Section -->
+    <section id="schedule" class="schedule-section">
+        <div class="container">
+            <h2 class="section-title">برنامج الورشة</h2>
+            
+            <table class="schedule-table fade-in">
+                <thead>
+                    <tr>
+                        <th>البرنامج</th>
+                        <th>التوقيت</th>
+                        <th>المتحدث/الميسر</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="activity">التسجيل والتواصل</td>
+                        <td class="time-slot">08:00 - 08:30</td>
+                        <td class="speaker">المنظمون</td>
+                    </tr>
+                    <tr>
+                        <td class="activity">الترحيب والكلمة الرئيسية</td>
+                        <td class="time-slot">08:30 - 08:45</td>
+                        <td class="speaker">المتحدث الضيف</td>
+                    </tr>
+                    <tr>
+                        <td class="activity">
+                            <div class="activity">مقدمة في الابتكار الصحي</div>
+                            <div class="activity-details">• التعريفات • الأنواع (منتج، عملية)<br>• السياق (فردي، مؤسسي) • المستويات • الأمثلة</div>
+                        </td>
+                        <td class="time-slot">08:45 - 09:15</td>
+                        <td class="speaker">د. سعيد الرواحي</td>
+                    </tr>
+                    <tr>
+                        <td class="activity">
+                            <div class="activity">اكتشاف المشكلة</div>
+                            <div class="activity-details">ما هي، كيف، الأدلة، الأمثلة (المشكلات الصحيحة والخاطئة)</div>
+                        </td>
+                        <td class="time-slot">09:15 - 10:00</td>
+                        <td class="speaker">د. منى العلوي</td>
+                    </tr>
+                    <tr>
+                        <td class="activity">☕ استراحة</td>
+                        <td class="time-slot">10:00 - 10:15</td>
+                        <td class="speaker">-</td>
+                    </tr>
+                    <tr>
+                        <td class="activity">الأدوات الرقمية والرقمنة للابتكار الصحي</td>
+                        <td class="time-slot">10:15 - 10:30</td>
+                        <td class="speaker">د. سعيد الرواحي</td>
+                    </tr>
+                    <tr>
+                        <td class="activity">
+                            <div class="activity">ورشة التفكير التصميمي</div>
+                            <div class="activity-details">كيف والأنواع والأمثلة (المشكلات الصحيحة والخاطئة)</div>
+                        </td>
+                        <td class="time-slot">10:30 - 11:00</td>
+                        <td class="speaker">د. عصام اللواتيا</td>
+                    </tr>
+                    <tr>
+                        <td class="activity">
+                            <div class="activity">🛠️ التطبيق العملي: رسم خريطة نقاط الألم</div>
+                            <div class="activity-details">• عصف ذهني للفرق المختلطة<br>• التصويت على أفضل 3 مشكلات<br>• الإبداع السريع والنماذج الأولية<br>• مقابلات التعاطف و"الثماني المجنونة"<br>• بناء نماذج أولية منخفضة الدقة</div>
+                        </td>
+                        <td class="time-slot">11:00 - 13:00</td>
+                        <td class="speaker">فريق الابتكار</td>
+                    </tr>
+                    <tr>
+                        <td class="activity">🕌 الصلاة والغداء والتواصل</td>
+                        <td class="time-slot">13:00 - 13:40</td>
+                        <td class="speaker">-</td>
+                    </tr>
+                    <tr>
+                        <td class="activity">النمذجة التجارية والخطة المالية</td>
+                        <td class="time-slot">13:40 - 14:00</td>
+                        <td class="speaker">د. عصام اللواتيا</td>
+                    </tr>
+                    <tr>
+                        <td class="activity">تخطيط التنفيذ</td>
+                        <td class="time-slot">14:00 - 14:15</td>
+                        <td class="speaker">د. منى العلوي</td>
+                    </tr>
+                    <tr>
+                        <td class="activity">وثيقة العرض والعرض التقديمي</td>
+                        <td class="time-slot">14:15 - 14:30</td>
+                        <td class="speaker">د. سعيد الرواحي</td>
+                    </tr>
+                    <tr>
+                        <td class="activity">
+                            <div class="activity">🛠️ التطبيق العملي: النموذج المرن للرعاية الصحية</div>
+                            <div class="activity-details">• ملء نموذج تجاري من صفحة واحدة<br>• عروض الفرق (3 دقائق لكل فريق)<br>• جلسة ملاحظات الأقران<br>• عروض على طراز برنامج Shark Tank<br>• ملاحظات مباشرة من الحكام</div>
+                        </td>
+                        <td class="time-slot">14:30 - 15:45</td>
+                        <td class="speaker">فريق الابتكار</td>
+                    </tr>
+                    <tr>
+                        <td class="activity">الملاحظات الختامية</td>
+                        <td class="time-slot">15:45 - 16:00</td>
+                        <td class="speaker">المنظمون</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>سجل الآن في الورشة</h2>
+            <p>انضم إلينا في هذه الورشة المكثفة لتطوير مهاراتك في الابتكار والملكية الفكرية</p>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSd3SZdl26PbflXomub1uHgVImVEVtYJQQRhx72zl8U37_FNPA/viewform?usp=header" target="_blank" class="cta-button">التسجيل الآن</a>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title">التواصل والتسجيل</h2>
+            <div class="contact-grid">
+                <div class="contact-card fade-in">
+                    <h3>📧 التسجيل</h3>
+                    <p>للاستفسارات حول التسجيل وتفاصيل الورشة:</p>
+                    <p><strong>البريد الإلكتروني:</strong> innovation@ochs.edu.om</p>
+                </div>
+                <div class="contact-card fade-in">
+                    <h3>🏢 المنظم</h3>
+                    <p><strong>كلية عمان للعلوم الصحية</strong></p>
+                    <p>لجنة الابتكار والملكية الفكرية</p>
+                </div>
+                <div class="contact-card fade-in">
+                    <h3>📍 المكان</h3>
+                    <p><strong>جامع السلطان قابوس الأكبر</strong></p>
+                    <p>قاعة المحاضرات</p>
+                    <p>مسقط، سلطنة عمان</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners Section -->
+    <section class="partners-section">
+        <div class="container">
+            <h3>شركاء النجاح</h3>
+            <div style="height: 100px; background: rgba(25, 118, 210, 0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+                <p style="color: #1976d2;">شعارات الشركاء</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 كلية عمان للع
